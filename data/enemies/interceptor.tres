@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ShipStats" format=3 uid="uid://ch4dtxj1ytqiw"]
+
+[ext_resource type="Script" uid="uid://ndfvt5kra52p" path="res://scripts/player/ship_stats.gd" id="1_ea5ak"]
+[ext_resource type="PackedScene" uid="uid://blnb68dlmdk38" path="res://assets/ships/Dispatcher.gltf" id="1_qtr3x"]
+
+[resource]
+script = ExtResource("1_ea5ak")
+ship_name = "Interceptor"
+model_scene = ExtResource("1_qtr3x")
+max_speed = 45.0
+acceleration = 30.0
+max_health = 40
+metadata/_custom_type_script = "uid://ndfvt5kra52p"

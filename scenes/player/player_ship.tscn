@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://b8p3y3pxbucdy"]
+
+[ext_resource type="Script" uid="uid://toid4rvton4" path="res://scripts/player/player_ship.gd" id="1_euhl3"]
+[ext_resource type="Resource" uid="uid://bufghu5ks5xa4" path="res://data/ships/striker.tres" id="2_euhl3"]
+[ext_resource type="Script" uid="uid://ce1cafsxtccrv" path="res://scripts/weapons/health_component.gd" id="3_s1a8k"]
+[ext_resource type="Script" uid="uid://cn4o1bdmdfasa" path="res://scripts/weapons/laser_weapon.gd" id="4_kjavq"]
+[ext_resource type="PackedScene" uid="uid://cvfdpyyw5opwf" path="res://scenes/projectiles/laser_bolt.tscn" id="5_usbmo"]
+[ext_resource type="Script" uid="uid://cfkwpjcf68fv3" path="res://scripts/effects/engine_trail.gd" id="6_kjavq"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_pvmpr"]
+radius = 2.5
+
+[node name="PlayerShip" type="CharacterBody3D" unique_id=1010836504]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_euhl3")
+stats = ExtResource("2_euhl3")
+
+[node name="ModelPivot" type="Node3D" parent="." unique_id=1752829569]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=816386239]
+shape = SubResource("SphereShape3D_pvmpr")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=307904084]
+script = ExtResource("3_s1a8k")
+
+[node name="LaserWeapon" type="Node3D" parent="." unique_id=1248004143]
+script = ExtResource("4_kjavq")
+laser_scene = ExtResource("5_usbmo")
+damage = 25
+laser_color = Color(0.26666668, 1, 0.2, 1)
+
+[node name="MuzzleLeft" type="Marker3D" parent="LaserWeapon" unique_id=437051687]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -5)
+
+[node name="MuzzleRight" type="Marker3D" parent="LaserWeapon" unique_id=1154260942]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -5)
+
+[node name="EngineTrail" type="Node3D" parent="." unique_id=510745473]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.5)
+script = ExtResource("6_kjavq")

@@ -1,0 +1,1252 @@
+[gd_scene format=3 uid="uid://dct5py8ef8bsp"]
+
+[ext_resource type="PackedScene" uid="uid://b8p3y3pxbucdy" path="res://scenes/player/player_ship.tscn" id="2_0d6x4"]
+[ext_resource type="Resource" uid="uid://bqt8ia7b5s71e" path="res://data/ships/insurgent.tres" id="3_6an4q"]
+[ext_resource type="Script" uid="uid://dlujriyngcyfy" path="res://scripts/player/follow_camera.gd" id="4_7owws"]
+[ext_resource type="Resource" uid="uid://ejcsomevbbe4" path="res://scenes/levels/space_level_FlightNavigation3D.res" id="6_f50xm"]
+[ext_resource type="PackedScene" uid="uid://b0fdgf5nd6csp" path="res://src/voxelization_target.tscn" id="6_mgxlr"]
+[ext_resource type="PackedScene" uid="uid://c1axq013ak0v1" path="res://src/flight_navigation_3d.tscn" id="7_ibfw1"]
+[ext_resource type="Script" uid="uid://brcgb806q30cj" path="res://scripts/levels/scatter_field.gd" id="9_vx7jj"]
+[ext_resource type="Script" uid="uid://cwj4wtc4x7wtf" path="res://src/greedy_a_star.gd" id="9_wojxi"]
+[ext_resource type="PackedScene" uid="uid://cxe3o7tsryeok" path="res://assets/environment/Rock_2.gltf" id="10_12p87"]
+[ext_resource type="Script" uid="uid://buajyk7lr2438" path="res://src/svo_voxelizer.gd" id="10_kafbw"]
+[ext_resource type="PackedScene" uid="uid://b2ptk04avikko" path="res://assets/environment/Rock_1.gltf" id="11_5u6pu"]
+[ext_resource type="PackedScene" uid="uid://e06u0gqxctkq" path="res://assets/environment/Rock_3.gltf" id="12_4m31t"]
+[ext_resource type="PackedScene" uid="uid://dsd0elib78ji6" path="res://assets/environment/Rock_4.gltf" id="13_2lw70"]
+[ext_resource type="PackedScene" uid="uid://jxla3i4xq7xj" path="res://assets/environment/Rock_Large_1.gltf" id="14_bg6d0"]
+[ext_resource type="PackedScene" uid="uid://bmnooxa0c0s1w" path="res://assets/environment/Rock_Large_2.gltf" id="15_sf8q5"]
+[ext_resource type="PackedScene" uid="uid://dh6wikelwjkpq" path="res://assets/environment/Rock_Large_3.gltf" id="16_mxkle"]
+[ext_resource type="PackedScene" uid="uid://br3y5nvnsihmo" path="res://assets/environment/Planet_1.gltf" id="19_ppggm"]
+[ext_resource type="PackedScene" uid="uid://bhg3ukw483otn" path="res://assets/environment/Planet_2.gltf" id="20_sltxi"]
+[ext_resource type="PackedScene" uid="uid://caxyfcor4d1bj" path="res://assets/environment/Planet_3.gltf" id="21_pecrf"]
+[ext_resource type="PackedScene" uid="uid://ic1i2bvwik4n" path="res://assets/environment/Planet_4.gltf" id="22_om7k3"]
+[ext_resource type="PackedScene" uid="uid://bs4hh5ns7bimi" path="res://assets/environment/Planet_5.gltf" id="23_b4l4m"]
+[ext_resource type="PackedScene" uid="uid://ddvk8m6dcsgdj" path="res://assets/environment/Planet_6.gltf" id="24_03ye0"]
+[ext_resource type="PackedScene" uid="uid://nmotpej744g4" path="res://assets/environment/Planet_7.gltf" id="25_t7tr0"]
+[ext_resource type="PackedScene" uid="uid://dk7mpvkphuhq6" path="res://assets/environment/Planet_8.gltf" id="26_hdeb1"]
+[ext_resource type="Script" uid="uid://fk12sc0mhquc" path="res://scripts/levels/enemy_spawn_point.gd" id="27_4m31t"]
+[ext_resource type="PackedScene" uid="uid://dq75nsg6ordr5" path="res://assets/environment/Planet_9.gltf" id="27_tya3b"]
+[ext_resource type="PackedScene" uid="uid://dhbf23tjg2yev" path="res://scenes/enemies/enemy_ship.tscn" id="28_2lw70"]
+[ext_resource type="PackedScene" uid="uid://cy64jhcvur2td" path="res://assets/environment/Planet_10.gltf" id="28_x834s"]
+[ext_resource type="PackedScene" uid="uid://cpq3ayo2t4eme" path="res://scenes/enemies/enemy_gunship.tscn" id="29_bg6d0"]
+[ext_resource type="PackedScene" uid="uid://bxfe8fwbog0qr" path="res://assets/environment/Planet_11.gltf" id="29_hl06y"]
+[ext_resource type="PackedScene" uid="uid://blutke1pbh5n8" path="res://scenes/levels/exit_gate.tscn" id="30_sf8q5"]
+[ext_resource type="Script" uid="uid://b3dc2q7ieov7t" path="res://scripts/managers/level_controller.gd" id="31_mxkle"]
+[ext_resource type="Script" uid="uid://cssvki7dkb1yf" path="res://scripts/effects/star_field.gd" id="33_4m31t"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_fdjt6"]
+
+[sub_resource type="Sky" id="Sky_plli2"]
+sky_material = SubResource("ProceduralSkyMaterial_fdjt6")
+
+[sub_resource type="Environment" id="Environment_pvmpr"]
+background_mode = 1
+sky = SubResource("Sky_plli2")
+ambient_light_source = 2
+ambient_light_color = Color(0.22745098, 0.2901961, 0.5647059, 1)
+ambient_light_energy = 0.5
+
+[sub_resource type="Resource" id="Resource_pvmpr"]
+script = ExtResource("9_wojxi")
+metadata/_custom_type_script = "uid://cwj4wtc4x7wtf"
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_x1lul"]
+radius = 9.599031
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ppggm"]
+radius = 20.589405
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_sltxi"]
+radius = 11.002813
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_pecrf"]
+radius = 29.875097
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_om7k3"]
+radius = 20.60252
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_b4l4m"]
+radius = 26.052885
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_03ye0"]
+radius = 31.947714
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_t7tr0"]
+radius = 21.738676
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_hdeb1"]
+radius = 14.939512
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_tya3b"]
+radius = 31.430279
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_x834s"]
+radius = 17.678465
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_hl06y"]
+radius = 23.184626
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_6accm"]
+radius = 11.796244
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_uc211"]
+radius = 36.811718
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_1dse2"]
+radius = 11.635642
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_j2qj4"]
+radius = 16.652212
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_b7hwt"]
+radius = 14.676518
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_6kimb"]
+radius = 20.364538
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_4wk3j"]
+radius = 16.787348
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_4smeg"]
+radius = 27.180996
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_5iybx"]
+radius = 18.175003
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_65eyk"]
+radius = 14.988266
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ppvtm"]
+radius = 39.45832
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_751ec"]
+radius = 30.528759
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_u0t7r"]
+radius = 15.145776
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_e1to2"]
+radius = 32.358433
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_dy203"]
+radius = 27.88292
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_q1033"]
+radius = 25.939533
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_jin7a"]
+radius = 18.704332
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_d5172"]
+radius = 35.426964
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_vweyn"]
+radius = 10.617612
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_sm25o"]
+radius = 16.81221
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_pw0fj"]
+radius = 12.351538
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_t60q3"]
+radius = 28.709248
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_u8e8d"]
+radius = 13.32291
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_2uq5b"]
+radius = 14.9093685
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_8aoiq"]
+radius = 22.267708
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_kjwgp"]
+radius = 37.693665
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_geqsc"]
+radius = 19.583847
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_4wbab"]
+radius = 15.366125
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_k5fa2"]
+radius = 12.461416
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_3d7ex"]
+radius = 12.104104
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_x8n8o"]
+radius = 12.164386
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_n6h8l"]
+radius = 25.490984
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_13227"]
+radius = 17.430582
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_iqhml"]
+radius = 28.535635
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_c8c0s"]
+radius = 13.015048
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_vju2d"]
+radius = 18.918144
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_spqts"]
+radius = 36.5319
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_0kynv"]
+radius = 28.555681
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_m50o0"]
+radius = 37.120655
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_3rghs"]
+radius = 43.27039
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_oiarl"]
+radius = 27.56575
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_d43nb"]
+radius = 22.838236
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_2cj4b"]
+radius = 13.586277
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_h0j38"]
+radius = 16.267857
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_qfy5c"]
+radius = 18.753326
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_h832n"]
+radius = 16.988642
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_nsqid"]
+radius = 8.976092
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_gy8b2"]
+radius = 45.224186
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_xf2fq"]
+radius = 40.83735
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_afwur"]
+radius = 11.733984
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_c6ee0"]
+radius = 10.41549
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_3kegv"]
+radius = 35.2518
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_imsna"]
+radius = 27.32963
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_h0do2"]
+radius = 28.518108
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_108hs"]
+radius = 29.397778
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_1b7db"]
+radius = 26.276657
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_v17qy"]
+radius = 43.42417
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_hjtlw"]
+radius = 20.224398
+
+[node name="SpaceLevel" type="Node3D" unique_id=518040734]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1283186339]
+environment = SubResource("Environment_pvmpr")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1029870379]
+transform = Transform3D(0.8660254, -0.35355338, 0.35355338, 0, 0.70710677, 0.70710677, -0.5, -0.6123724, 0.6123724, 0, 0, 0)
+light_color = Color(1, 0.9411765, 0.84705883, 1)
+light_energy = 1.2
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1837849296]
+script = ExtResource("4_7owws")
+
+[node name="FlightNavigation3D" parent="." unique_id=1785837273 instance=ExtResource("7_ibfw1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -300)
+visible = false
+size = Vector3(800, 800, 800)
+sparse_voxel_octree = ExtResource("6_f50xm")
+pathfinder = SubResource("Resource_pvmpr")
+
+[node name="SvoVoxelizer" type="Node" parent="FlightNavigation3D" unique_id=166897242]
+script = ExtResource("10_kafbw")
+
+[node name="Asteroids" type="Node3D" parent="." unique_id=847104201]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -300)
+script = ExtResource("9_vx7jj")
+models = Array[PackedScene]([ExtResource("10_12p87"), ExtResource("11_5u6pu"), ExtResource("12_4m31t"), ExtResource("13_2lw70"), ExtResource("14_bg6d0"), ExtResource("15_sf8q5"), ExtResource("16_mxkle")])
+count = 70
+area_size = Vector3(760, 300, 760)
+min_scale = 5.0
+max_scale = 14.0
+keep_clear_positions = PackedVector3Array(0, 0, 0, 350, 0, -420, -350, 0, -380, 0, 80, -560)
+keep_clear_radius = 110.0
+
+[node name="Object0" type="StaticBody3D" parent="Asteroids" unique_id=671749941]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -129.5351, -67.021545, 7.455306)
+
+[node name="Rock_12" parent="Asteroids/Object0" unique_id=1933614802 instance=ExtResource("11_5u6pu")]
+transform = Transform3D(-3.8392668, 4.9426866, 0.0056026336, -1.0924244, -0.84162843, -6.1047864, -4.820455, -3.7458858, 1.3790207, 0, 0, 0)
+
+[node name="@CollisionShape3D@41451" type="CollisionShape3D" parent="Asteroids/Object0" unique_id=1821451704]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.102141, 0.118938744, -4.359497)
+shape = SubResource("SphereShape3D_x1lul")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object0" unique_id=1194623150 instance=ExtResource("6_mgxlr")]
+
+[node name="Object1" type="StaticBody3D" parent="Asteroids" unique_id=1111854210]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 79.091034, -61.17831, 184.42294)
+
+[node name="Rock_Large_22" parent="Asteroids/Object1" unique_id=192584163 instance=ExtResource("15_sf8q5")]
+transform = Transform3D(-4.956547, 2.7544446, -0.067112036, -0.05614848, 0.037123494, 5.6704764, 2.7546904, 4.9568624, -0.0051749437, 0, 0, 0)
+
+[node name="@CollisionShape3D@41452" type="CollisionShape3D" parent="Asteroids/Object1" unique_id=1301164498]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.316125, 0.8467889, 17.69424)
+shape = SubResource("SphereShape3D_ppggm")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object1" unique_id=1949941722 instance=ExtResource("6_mgxlr")]
+
+[node name="Object2" type="StaticBody3D" parent="Asteroids" unique_id=1943666836]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -187.54837, 81.35501, 67.62776)
+
+[node name="Rock_22" parent="Asteroids/Object2" unique_id=479070818 instance=ExtResource("10_12p87")]
+transform = Transform3D(4.0783525, 7.0692015, -4.7486014, 5.2545867, 2.0544064, 7.571296, 6.701653, -5.9128327, -3.046645, 0, 0, 0)
+
+[node name="@CollisionShape3D@41453" type="CollisionShape3D" parent="Asteroids/Object2" unique_id=1583623846]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2453775, 0.21938038, -8.14759)
+shape = SubResource("SphereShape3D_sltxi")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object2" unique_id=662678402 instance=ExtResource("6_mgxlr")]
+
+[node name="Object3" type="StaticBody3D" parent="Asteroids" unique_id=328369326]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -323.2389, 36.441154, 243.93153)
+
+[node name="Rock_Large_12" parent="Asteroids/Object3" unique_id=282577794 instance=ExtResource("14_bg6d0")]
+transform = Transform3D(-6.7792926, 1.9364936, 5.8541174, 1.0859456, -8.189422, 3.9665594, 6.0697136, 3.628066, 5.828826, 0, 0, 0)
+
+[node name="@CollisionShape3D@41454" type="CollisionShape3D" parent="Asteroids/Object3" unique_id=1525690416]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5635574, -12.320402, 2.645709)
+shape = SubResource("SphereShape3D_pecrf")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object3" unique_id=1330536140 instance=ExtResource("6_mgxlr")]
+
+[node name="Object4" type="StaticBody3D" parent="Asteroids" unique_id=693200527]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 162.67139, -74.60841, -95.58745)
+
+[node name="Rock_42" parent="Asteroids/Object4" unique_id=508693858 instance=ExtResource("13_2lw70")]
+transform = Transform3D(8.821934, -10.841569, 0.7259843, 2.4985297, 1.1139373, -13.726241, 10.574688, 8.781384, 2.637509, 0, 0, 0)
+
+[node name="@CollisionShape3D@41455" type="CollisionShape3D" parent="Asteroids/Object4" unique_id=357545500]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.627441, 3.7613354, 11.284449)
+shape = SubResource("SphereShape3D_om7k3")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object4" unique_id=1391316187 instance=ExtResource("6_mgxlr")]
+
+[node name="Object5" type="StaticBody3D" parent="Asteroids" unique_id=950824100]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -320.72238, -124.96097, -37.96234)
+
+[node name="Rock_Large_32" parent="Asteroids/Object5" unique_id=1755268356 instance=ExtResource("16_mxkle")]
+transform = Transform3D(4.3872585, 6.928236, 0.9330264, -5.0943527, 2.4141538, 6.028139, 4.7873335, -3.7802687, 5.559679, 0, 0, 0)
+
+[node name="@CollisionShape3D@41456" type="CollisionShape3D" parent="Asteroids/Object5" unique_id=314466281]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.939734, 6.419111, -15.867067)
+shape = SubResource("SphereShape3D_b4l4m")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object5" unique_id=202011393 instance=ExtResource("6_mgxlr")]
+
+[node name="Object6" type="StaticBody3D" parent="Asteroids" unique_id=411467812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -171.00514, -75.38309, 210.0709)
+
+[node name="Rock_Large_22" parent="Asteroids/Object6" unique_id=754479573 instance=ExtResource("15_sf8q5")]
+transform = Transform3D(-4.77379, -6.332032, -3.813565, -0.3379759, 4.721966, -7.4172626, 7.384015, -3.8775487, -2.80498, 0, 0, 0)
+
+[node name="@CollisionShape3D@41457" type="CollisionShape3D" parent="Asteroids/Object6" unique_id=1280574035]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.381115, 17.570255, -19.308527)
+shape = SubResource("SphereShape3D_03ye0")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object6" unique_id=192434367 instance=ExtResource("6_mgxlr")]
+
+[node name="Object7" type="StaticBody3D" parent="Asteroids" unique_id=1627778037]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -295.21014, 28.524649, 151.46777)
+
+[node name="Rock_32" parent="Asteroids/Object7" unique_id=1267374987 instance=ExtResource("12_4m31t")]
+transform = Transform3D(12.499592, 3.526389, 3.0785952, -0.04039839, 8.858954, -9.9835, -4.6809754, 9.340047, 8.306922, 0, 0, 0)
+
+[node name="@CollisionShape3D@41458" type="CollisionShape3D" parent="Asteroids/Object7" unique_id=2112148404]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5730195, 13.960041, 15.3223295)
+shape = SubResource("SphereShape3D_t7tr0")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object7" unique_id=54384401 instance=ExtResource("6_mgxlr")]
+
+[node name="Object8" type="StaticBody3D" parent="Asteroids" unique_id=379134001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 376.097, 68.97821, -260.5462)
+
+[node name="Rock_32" parent="Asteroids/Object8" unique_id=182745301 instance=ExtResource("12_4m31t")]
+transform = Transform3D(-2.3663027, 6.8629956, 5.6070805, 1.1602497, 5.99347, -6.846283, -8.786005, -1.0569085, -2.4142313, 0, 0, 0)
+
+[node name="@CollisionShape3D@41459" type="CollisionShape3D" parent="Asteroids/Object8" unique_id=1456353493]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.028624, 9.17925, 0.39882126)
+shape = SubResource("SphereShape3D_hdeb1")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object8" unique_id=843511704 instance=ExtResource("6_mgxlr")]
+
+[node name="Object9" type="StaticBody3D" parent="Asteroids" unique_id=2098015299]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 117.90312, 61.866207, 13.471084)
+
+[node name="Rock_Large_32" parent="Asteroids/Object9" unique_id=244435726 instance=ExtResource("16_mxkle")]
+transform = Transform3D(6.2249727, -1.294483, 7.662573, -0.34552753, 9.762031, 1.9298586, -7.7634606, -1.4724326, 6.0581856, 0, 0, 0)
+
+[node name="@CollisionShape3D@41460" type="CollisionShape3D" parent="Asteroids/Object9" unique_id=752645490]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.350264, 32.83709, -6.653534)
+shape = SubResource("SphereShape3D_tya3b")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object9" unique_id=1972663165 instance=ExtResource("6_mgxlr")]
+
+[node name="Object10" type="StaticBody3D" parent="Asteroids" unique_id=76074043]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 364.07816, -98.23661, 131.18079)
+
+[node name="Rock_12" parent="Asteroids/Object10" unique_id=1764536040 instance=ExtResource("11_5u6pu")]
+transform = Transform3D(-2.2577746, 7.413367, -8.532468, -11.10534, 0.16577028, 3.08261, 2.105331, 8.824572, 7.110068, 0, 0, 0)
+
+[node name="@CollisionShape3D@41461" type="CollisionShape3D" parent="Asteroids/Object10" unique_id=1789389017]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.69792, 2.609414, 10.914214)
+shape = SubResource("SphereShape3D_x834s")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object10" unique_id=300634952 instance=ExtResource("6_mgxlr")]
+
+[node name="Object11" type="StaticBody3D" parent="Asteroids" unique_id=1216119989]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -128.80347, 10.994875, -35.653584)
+
+[node name="Rock_Large_32" parent="Asteroids/Object11" unique_id=1838598400 instance=ExtResource("16_mxkle")]
+transform = Transform3D(0.81779265, 7.247199, 0.8689327, 2.4453702, 0.55180836, -6.9037232, -6.8772883, 1.0579871, -2.3514428, 0, 0, 0)
+
+[node name="@CollisionShape3D@41462" type="CollisionShape3D" parent="Asteroids/Object11" unique_id=596177559]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.484034, 4.460598, 5.4209867)
+shape = SubResource("SphereShape3D_hl06y")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object11" unique_id=1115848122 instance=ExtResource("6_mgxlr")]
+
+[node name="Object12" type="StaticBody3D" parent="Asteroids" unique_id=1048752148]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -366.0506, 74.78142, -303.84375)
+
+[node name="Rock_42" parent="Asteroids/Object12" unique_id=1549257367 instance=ExtResource("13_2lw70")]
+transform = Transform3D(4.7250113, 5.01599, -4.090659, 5.868016, -5.4569464, 0.08664922, -2.7313075, -3.0464673, -6.8904552, 0, 0, 0)
+
+[node name="@CollisionShape3D@41463" type="CollisionShape3D" parent="Asteroids/Object12" unique_id=48130364]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.376075, -7.3185773, -2.925424)
+shape = SubResource("SphereShape3D_6accm")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object12" unique_id=741639060 instance=ExtResource("6_mgxlr")]
+
+[node name="Object13" type="StaticBody3D" parent="Asteroids" unique_id=1041886754]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -222.93817, -110.292946, 254.05086)
+
+[node name="Rock_Large_22" parent="Asteroids/Object13" unique_id=1671434368 instance=ExtResource("15_sf8q5")]
+transform = Transform3D(9.365036, -3.8848445, -0.046376973, -0.111951575, -0.39081758, 10.130784, -3.883508, -9.356992, -0.40388206, 0, 0, 0)
+
+[node name="@CollisionShape3D@41464" type="CollisionShape3D" parent="Asteroids/Object13" unique_id=1868315548]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.075531, -0.249493, -34.15874)
+shape = SubResource("SphereShape3D_uc211")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object13" unique_id=1982010789 instance=ExtResource("6_mgxlr")]
+
+[node name="Object14" type="StaticBody3D" parent="Asteroids" unique_id=855461620]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 102.88656, -1.4968157, -358.3632)
+
+[node name="Rock_22" parent="Asteroids/Object14" unique_id=117708275 instance=ExtResource("10_12p87")]
+transform = Transform3D(-0.29171163, 5.5200186, -8.315686, 0.9335098, 8.297859, 5.475438, 9.937293, -0.6174599, -0.75847197, 0, 0, 0)
+
+[node name="@CollisionShape3D@41465" type="CollisionShape3D" parent="Asteroids/Object14" unique_id=1212645425]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.397149, 7.3289423, -4.626065)
+shape = SubResource("SphereShape3D_1dse2")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object14" unique_id=429046264 instance=ExtResource("6_mgxlr")]
+
+[node name="Object15" type="StaticBody3D" parent="Asteroids" unique_id=499823233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66.81998, 86.37593, 196.30116)
+
+[node name="Rock_32" parent="Asteroids/Object15" unique_id=1666442948 instance=ExtResource("12_4m31t")]
+transform = Transform3D(-0.34577778, -5.0784516, 8.867184, -1.8405693, 8.7581005, 4.944204, -10.051363, -1.4290472, -1.2104052, 0, 0, 0)
+
+[node name="@CollisionShape3D@41466" type="CollisionShape3D" parent="Asteroids/Object15" unique_id=2100964520]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.9931316, 13.860143, 0.07943203)
+shape = SubResource("SphereShape3D_j2qj4")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object15" unique_id=1965580277 instance=ExtResource("6_mgxlr")]
+
+[node name="Object16" type="StaticBody3D" parent="Asteroids" unique_id=416822021]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -349.40634, 104.02556, 160.70778)
+
+[node name="Rock_42" parent="Asteroids/Object16" unique_id=1064139439 instance=ExtResource("13_2lw70")]
+transform = Transform3D(3.7195995, 8.908012, 2.494129, -4.105907, -0.819078, 9.048724, 8.289445, -4.4028645, 3.362838, 0, 0, 0)
+
+[node name="@CollisionShape3D@41467" type="CollisionShape3D" parent="Asteroids/Object16" unique_id=1145053054]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.4885235, -2.588903, -6.4566865)
+shape = SubResource("SphereShape3D_b7hwt")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object16" unique_id=879932475 instance=ExtResource("6_mgxlr")]
+
+[node name="Object17" type="StaticBody3D" parent="Asteroids" unique_id=254934032]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -316.43787, 65.16468, 232.66632)
+
+[node name="Rock_12" parent="Asteroids/Object17" unique_id=687183472 instance=ExtResource("11_5u6pu")]
+transform = Transform3D(7.407138, 10.550322, 3.18181, 11.006421, -7.2710824, -1.5129229, 0.54025507, 3.481519, -12.801798, 0, 0, 0)
+
+[node name="@CollisionShape3D@41468" type="CollisionShape3D" parent="Asteroids/Object17" unique_id=951990220]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.681297, -13.060118, 7.0482693)
+shape = SubResource("SphereShape3D_6kimb")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object17" unique_id=114537861 instance=ExtResource("6_mgxlr")]
+
+[node name="Object18" type="StaticBody3D" parent="Asteroids" unique_id=1327932069]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 362.75845, -73.01723, -353.07813)
+
+[node name="Rock_12" parent="Asteroids/Object18" unique_id=101758138 instance=ExtResource("11_5u6pu")]
+transform = Transform3D(3.8991473, -5.281328, -8.758217, 6.455158, 8.541094, -2.2765718, 7.9328256, -4.3542414, 6.1573534, 0, 0, 0)
+
+[node name="@CollisionShape3D@41469" type="CollisionShape3D" parent="Asteroids/Object18" unique_id=403553499]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.1088443, 10.975634, -9.377918)
+shape = SubResource("SphereShape3D_4wk3j")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object18" unique_id=817212260 instance=ExtResource("6_mgxlr")]
+
+[node name="Object19" type="StaticBody3D" parent="Asteroids" unique_id=1900857062]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0466976, 123.11357, 179.16512)
+
+[node name="Rock_Large_12" parent="Asteroids/Object19" unique_id=966287915 instance=ExtResource("14_bg6d0")]
+transform = Transform3D(0.49353394, -4.5348835, 6.979065, -8.009407, 1.6422832, 1.6335249, -2.2631664, -6.8010173, -4.2591476, 0, 0, 0)
+
+[node name="@CollisionShape3D@41470" type="CollisionShape3D" parent="Asteroids/Object19" unique_id=1972492008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.53792, 1.7045581, -7.476989)
+shape = SubResource("SphereShape3D_4smeg")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object19" unique_id=1823975764 instance=ExtResource("6_mgxlr")]
+
+[node name="Object20" type="StaticBody3D" parent="Asteroids" unique_id=1244384896]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 329.02438, -110.17762, 176.00797)
+
+[node name="Rock_32" parent="Asteroids/Object20" unique_id=456458498 instance=ExtResource("12_4m31t")]
+transform = Transform3D(6.3343267, -0.22720495, 9.18451, -4.1841593, 9.860463, 3.1296363, -8.179221, -5.2201715, 5.5118685, 0, 0, 0)
+
+[node name="@CollisionShape3D@41471" type="CollisionShape3D" parent="Asteroids/Object20" unique_id=310253204]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9933463, 16.137363, -6.3697453)
+shape = SubResource("SphereShape3D_5iybx")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object20" unique_id=1384746330 instance=ExtResource("6_mgxlr")]
+
+[node name="Object21" type="StaticBody3D" parent="Asteroids" unique_id=704075555]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 105.79674, -145.79967, -354.10315)
+
+[node name="Rock_42" parent="Asteroids/Object21" unique_id=91619085 instance=ExtResource("13_2lw70")]
+transform = Transform3D(9.187584, 1.0977169, -4.2497153, -2.532776, 9.377546, -3.053429, 3.5847046, 3.81227, 8.7346, 0, 0, 0)
+
+[node name="@CollisionShape3D@41472" type="CollisionShape3D" parent="Asteroids/Object21" unique_id=1245649351]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1573813, 13.046207, 3.6419473)
+shape = SubResource("SphereShape3D_65eyk")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object21" unique_id=546087840 instance=ExtResource("6_mgxlr")]
+
+[node name="Object22" type="StaticBody3D" parent="Asteroids" unique_id=1465506926]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 219.17996, -28.78173, 375.97003)
+
+[node name="Rock_Large_22" parent="Asteroids/Object22" unique_id=625662002 instance=ExtResource("15_sf8q5")]
+transform = Transform3D(-2.5673034, -7.2989554, 7.631848, -10.499127, 0.9200327, -2.6519358, 1.1349783, -7.9993553, -7.268634, 0, 0, 0)
+
+[node name="@CollisionShape3D@41473" type="CollisionShape3D" parent="Asteroids/Object22" unique_id=234964730]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.95121, 8.895228, -32.421787)
+shape = SubResource("SphereShape3D_ppvtm")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object22" unique_id=551871447 instance=ExtResource("6_mgxlr")]
+
+[node name="Object23" type="StaticBody3D" parent="Asteroids" unique_id=1513306702]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -349.88666, 134.39586, 335.49963)
+
+[node name="Rock_Large_32" parent="Asteroids/Object23" unique_id=1654839038 instance=ExtResource("16_mxkle")]
+transform = Transform3D(-3.157317, 7.982498, 4.454915, 9.106377, 2.3338308, 2.2720783, 0.80028486, 4.936411, -8.278079, 0, 0, 0)
+
+[node name="@CollisionShape3D@41474" type="CollisionShape3D" parent="Asteroids/Object23" unique_id=1146260519]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.00216, 6.0212274, 20.309801)
+shape = SubResource("SphereShape3D_751ec")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object23" unique_id=38620429 instance=ExtResource("6_mgxlr")]
+
+[node name="Object24" type="StaticBody3D" parent="Asteroids" unique_id=2069036655]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -238.51929, 9.777153, 375.83743)
+
+[node name="Rock_22" parent="Asteroids/Object24" unique_id=1489139092 instance=ExtResource("10_12p87")]
+transform = Transform3D(3.2010643, 12.481602, 1.7029167, -2.6171377, -1.059767, 12.687183, 12.322373, -3.467511, 2.2522411, 0, 0, 0)
+
+[node name="@CollisionShape3D@41475" type="CollisionShape3D" parent="Asteroids/Object24" unique_id=1012082319]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.832444, 1.0259602, -7.893002)
+shape = SubResource("SphereShape3D_u0t7r")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object24" unique_id=182125175 instance=ExtResource("6_mgxlr")]
+
+[node name="Object25" type="StaticBody3D" parent="Asteroids" unique_id=1549889471]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 98.55167, -55.741676, 368.06607)
+
+[node name="Rock_Large_22" parent="Asteroids/Object25" unique_id=2092194253 instance=ExtResource("15_sf8q5")]
+transform = Transform3D(-5.142958, -6.613436, 3.040232, -7.0887685, 5.395874, -0.2539175, -1.6522452, -2.5646772, -8.373954, 0, 0, 0)
+
+[node name="@CollisionShape3D@41476" type="CollisionShape3D" parent="Asteroids/Object25" unique_id=1659077992]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.45777, 24.660795, -10.026935)
+shape = SubResource("SphereShape3D_e1to2")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object25" unique_id=1704249409 instance=ExtResource("6_mgxlr")]
+
+[node name="Object26" type="StaticBody3D" parent="Asteroids" unique_id=1920984980]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -361.65787, -144.91179, -164.78685)
+
+[node name="Rock_Large_12" parent="Asteroids/Object26" unique_id=1638837656 instance=ExtResource("14_bg6d0")]
+transform = Transform3D(7.89789, -3.2793176, -0.14912215, -1.5008283, -3.9526749, 7.43483, -2.9195333, -6.839245, -4.2253857, 0, 0, 0)
+
+[node name="@CollisionShape3D@41477" type="CollisionShape3D" parent="Asteroids/Object26" unique_id=1209279631]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.411148, -7.900837, -7.530986)
+shape = SubResource("SphereShape3D_dy203")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object26" unique_id=1043604171 instance=ExtResource("6_mgxlr")]
+
+[node name="Object27" type="StaticBody3D" parent="Asteroids" unique_id=1786418832]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -251.17506, 14.486557, -130.07472)
+
+[node name="Rock_Large_22" parent="Asteroids/Object27" unique_id=1964783169 instance=ExtResource("15_sf8q5")]
+transform = Transform3D(1.1351693, 4.680118, -5.277404, 5.858298, 2.3516552, 3.3456192, 3.9287198, -4.858942, -3.4639494, 0, 0, 0)
+
+[node name="@CollisionShape3D@41478" type="CollisionShape3D" parent="Asteroids/Object27" unique_id=1682898525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.869474, 6.3424096, -21.32401)
+shape = SubResource("SphereShape3D_q1033")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object27" unique_id=291314935 instance=ExtResource("6_mgxlr")]
+
+[node name="Object28" type="StaticBody3D" parent="Asteroids" unique_id=1620871292]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -247.99597, -135.29175, 214.5147)
+
+[node name="Rock_32" parent="Asteroids/Object28" unique_id=413688610 instance=ExtResource("12_4m31t")]
+transform = Transform3D(-8.260333, 7.879169, 1.2551553, -1.1110073, -2.9250047, 11.049879, 7.9007835, 7.8264213, 2.8661082, 0, 0, 0)
+
+[node name="@CollisionShape3D@41479" type="CollisionShape3D" parent="Asteroids/Object28" unique_id=2062809411]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.031415, -4.5373893, 10.272056)
+shape = SubResource("SphereShape3D_jin7a")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object28" unique_id=1573610928 instance=ExtResource("6_mgxlr")]
+
+[node name="Object29" type="StaticBody3D" parent="Asteroids" unique_id=1283818908]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 344.4815, 145.93964, -255.53914)
+
+[node name="Rock_Large_32" parent="Asteroids/Object29" unique_id=1410223882 instance=ExtResource("16_mxkle")]
+transform = Transform3D(1.0378305, -10.750999, 3.0490346, 11.166841, 1.1147175, 0.1295624, -0.42695358, 3.0217729, 10.800199, 0, 0, 0)
+
+[node name="@CollisionShape3D@41480" type="CollisionShape3D" parent="Asteroids/Object29" unique_id=643757097]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.376934, 2.4678059, 5.9908137)
+shape = SubResource("SphereShape3D_d5172")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object29" unique_id=1141887174 instance=ExtResource("6_mgxlr")]
+
+[node name="Object30" type="StaticBody3D" parent="Asteroids" unique_id=1228249703]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -193.41545, -126.30946, -15.532711)
+
+[node name="Rock_22" parent="Asteroids/Object30" unique_id=341404192 instance=ExtResource("10_12p87")]
+transform = Transform3D(-8.141212, -3.9737542, -0.9759219, 0.46113923, 1.2683139, -9.011171, 4.0657716, -8.100811, -0.9321191, 0, 0, 0)
+
+[node name="@CollisionShape3D@41481" type="CollisionShape3D" parent="Asteroids/Object30" unique_id=1553034282]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.27448303, 0.29257834, -8.859105)
+shape = SubResource("SphereShape3D_vweyn")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object30" unique_id=538891701 instance=ExtResource("6_mgxlr")]
+
+[node name="Object31" type="StaticBody3D" parent="Asteroids" unique_id=1712665132]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -331.1514, 100.022385, 291.42374)
+
+[node name="Rock_42" parent="Asteroids/Object31" unique_id=1389586202 instance=ExtResource("13_2lw70")]
+transform = Transform3D(-5.29845, 8.727032, 5.1196275, 1.5810773, -4.9939866, 10.149164, 9.99359, 5.417034, 1.1086584, 0, 0, 0)
+
+[node name="@CollisionShape3D@41482" type="CollisionShape3D" parent="Asteroids/Object31" unique_id=867339576]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.825697, -8.361498, 7.0414987)
+shape = SubResource("SphereShape3D_sm25o")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object31" unique_id=2003160606 instance=ExtResource("6_mgxlr")]
+
+[node name="Object32" type="StaticBody3D" parent="Asteroids" unique_id=107085280]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -95.98644, 99.49937, 310.10953)
+
+[node name="Rock_22" parent="Asteroids/Object32" unique_id=1631662445 instance=ExtResource("10_12p87")]
+transform = Transform3D(-5.8295636, 8.604246, 2.0822995, 0.04767373, 2.5237105, -10.29473, -8.8525, -5.652493, -1.4266803, 0, 0, 0)
+
+[node name="@CollisionShape3D@41483" type="CollisionShape3D" parent="Asteroids/Object32" unique_id=1220728787]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.099609, 1.4763992, -1.4988549)
+shape = SubResource("SphereShape3D_pw0fj")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object32" unique_id=1464940087 instance=ExtResource("6_mgxlr")]
+
+[node name="Object33" type="StaticBody3D" parent="Asteroids" unique_id=1516564076]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 373.26587, -76.87935, 253.05214)
+
+[node name="Rock_Large_32" parent="Asteroids/Object33" unique_id=648724092 instance=ExtResource("16_mxkle")]
+transform = Transform3D(-6.360137, 1.3793354, -6.35328, -6.323686, -3.3757708, 5.5976105, -1.5092155, 8.331847, 3.3197384, 0, 0, 0)
+
+[node name="@CollisionShape3D@41484" type="CollisionShape3D" parent="Asteroids/Object33" unique_id=104986484]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.117741, -13.182673, 27.478863)
+shape = SubResource("SphereShape3D_t60q3")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object33" unique_id=182342841 instance=ExtResource("6_mgxlr")]
+
+[node name="Object34" type="StaticBody3D" parent="Asteroids" unique_id=544111009]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 292.53024, 47.70976, 168.917)
+
+[node name="Rock_22" parent="Asteroids/Object34" unique_id=1915136661 instance=ExtResource("10_12p87")]
+transform = Transform3D(11.315408, 1.6294582, 0.16086708, -0.1958637, 0.23178865, 11.429233, 1.6256229, -11.3141775, 0.2573137, 0, 0, 0)
+
+[node name="@CollisionShape3D@41485" type="CollisionShape3D" parent="Asteroids/Object34" unique_id=2128638924]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.137577, 1.0945523, -10.619988)
+shape = SubResource("SphereShape3D_u8e8d")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object34" unique_id=387231269 instance=ExtResource("6_mgxlr")]
+
+[node name="Object35" type="StaticBody3D" parent="Asteroids" unique_id=819375688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.991528, -69.07707, 118.065796)
+
+[node name="Rock_42" parent="Asteroids/Object35" unique_id=455821812 instance=ExtResource("13_2lw70")]
+transform = Transform3D(5.9427404, 8.165243, 0.77509785, -0.92344314, -0.28499326, 10.082369, 8.149799, -5.9862947, 0.57722765, 0, 0, 0)
+
+[node name="@CollisionShape3D@41486" type="CollisionShape3D" parent="Asteroids/Object35" unique_id=1753351734]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.777097, -2.0514746, -8.111226)
+shape = SubResource("SphereShape3D_2uq5b")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object35" unique_id=673201020 instance=ExtResource("6_mgxlr")]
+
+[node name="Object36" type="StaticBody3D" parent="Asteroids" unique_id=718749916]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.392923, -94.5626, -58.06247)
+
+[node name="Rock_Large_12" parent="Asteroids/Object36" unique_id=619503077 instance=ExtResource("14_bg6d0")]
+transform = Transform3D(-3.0876813, 5.201008, -3.1735685, -3.6165826, -4.427779, -3.7377665, -4.9033, -0.009305156, 4.7553506, 0, 0, 0)
+
+[node name="@CollisionShape3D@41487" type="CollisionShape3D" parent="Asteroids/Object36" unique_id=570259066]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.092083, -4.492357, -1.6529351)
+shape = SubResource("SphereShape3D_8aoiq")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object36" unique_id=635345539 instance=ExtResource("6_mgxlr")]
+
+[node name="Object37" type="StaticBody3D" parent="Asteroids" unique_id=321167657]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -192.13866, 15.078772, -70.38034)
+
+[node name="Rock_Large_12" parent="Asteroids/Object37" unique_id=1929788153 instance=ExtResource("14_bg6d0")]
+transform = Transform3D(-11.493663, -1.2410227, -0.20798662, 0.41969335, -1.9790941, -11.383968, 1.1862772, -11.323901, 2.012386, 0, 0, 0)
+
+[node name="@CollisionShape3D@41488" type="CollisionShape3D" parent="Asteroids/Object37" unique_id=860209040]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4181557, 1.4514983, -15.785122)
+shape = SubResource("SphereShape3D_kjwgp")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object37" unique_id=509469803 instance=ExtResource("6_mgxlr")]
+
+[node name="Object38" type="StaticBody3D" parent="Asteroids" unique_id=2094792923]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -114.70493, 84.18, 352.78033)
+
+[node name="Rock_42" parent="Asteroids/Object38" unique_id=1508184485 instance=ExtResource("13_2lw70")]
+transform = Transform3D(-4.710666, 7.748451, -9.735075, -10.708812, -7.8247976, -1.0461586, -6.334945, 7.465561, 9.007464, 0, 0, 0)
+
+[node name="@CollisionShape3D@41489" type="CollisionShape3D" parent="Asteroids/Object38" unique_id=1123452037]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.979992, -10.26938, 8.496319)
+shape = SubResource("SphereShape3D_geqsc")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object38" unique_id=743217255 instance=ExtResource("6_mgxlr")]
+
+[node name="Object39" type="StaticBody3D" parent="Asteroids" unique_id=1778759711]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -333.66873, 135.69075, -17.799658)
+
+[node name="Rock_12" parent="Asteroids/Object39" unique_id=1589191757 instance=ExtResource("11_5u6pu")]
+transform = Transform3D(-7.8049316, 2.3800132, 5.8132944, 5.9871354, 5.62416, 5.735751, -1.900805, 7.942303, -5.803669, 0, 0, 0)
+
+[node name="@CollisionShape3D@41490" type="CollisionShape3D" parent="Asteroids/Object39" unique_id=1588312946]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4628534, 5.537985, 12.898461)
+shape = SubResource("SphereShape3D_4wbab")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object39" unique_id=493398264 instance=ExtResource("6_mgxlr")]
+
+[node name="Object40" type="StaticBody3D" parent="Asteroids" unique_id=740067978]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 305.42926, -117.01145, -102.315605)
+
+[node name="Rock_22" parent="Asteroids/Object40" unique_id=1507787788 instance=ExtResource("10_12p87")]
+transform = Transform3D(5.2067533, 9.136694, 1.9419682, -5.3922443, 4.7554965, -7.9164166, -7.6271963, 2.8751998, 6.9224133, 0, 0, 0)
+
+[node name="@CollisionShape3D@41491" type="CollisionShape3D" parent="Asteroids/Object40" unique_id=411057779]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.0861964, 5.8184237, 6.1183815)
+shape = SubResource("SphereShape3D_k5fa2")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object40" unique_id=1027635496 instance=ExtResource("6_mgxlr")]
+
+[node name="Object41" type="StaticBody3D" parent="Asteroids" unique_id=1852665058]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 325.4274, -64.26171, 20.031544)
+
+[node name="Rock_12" parent="Asteroids/Object41" unique_id=1318124075 instance=ExtResource("11_5u6pu")]
+transform = Transform3D(5.270803, 5.5994873, 1.7739296, -0.2694073, 2.611387, -7.442481, -5.8675814, 4.910076, 1.9352255, 0, 0, 0)
+
+[node name="@CollisionShape3D@41492" type="CollisionShape3D" parent="Asteroids/Object41" unique_id=1962300697]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.366374, 5.0937347, 8.254886)
+shape = SubResource("SphereShape3D_3d7ex")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object41" unique_id=1299321436 instance=ExtResource("6_mgxlr")]
+
+[node name="Object42" type="StaticBody3D" parent="Asteroids" unique_id=946041824]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -104.2809, -25.773462, 96.44433)
+
+[node name="Rock_32" parent="Asteroids/Object42" unique_id=945297682 instance=ExtResource("12_4m31t")]
+transform = Transform3D(-3.1701868, 5.047471, 4.5007386, -6.031132, 0.13843703, -4.4034047, -3.059257, -5.5034137, 4.017098, 0, 0, 0)
+
+[node name="@CollisionShape3D@41493" type="CollisionShape3D" parent="Asteroids/Object42" unique_id=299675640]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.424364, 1.6757672, -7.9265375)
+shape = SubResource("SphereShape3D_x8n8o")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object42" unique_id=909879439 instance=ExtResource("6_mgxlr")]
+
+[node name="Object43" type="StaticBody3D" parent="Asteroids" unique_id=951938932]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -317.24487, 69.189674, -232.59488)
+
+[node name="Rock_Large_12" parent="Asteroids/Object43" unique_id=1428181070 instance=ExtResource("14_bg6d0")]
+transform = Transform3D(3.5641932, -3.261753, -6.147994, 2.0706108, 7.091506, -2.561923, 6.644504, -0.46026465, 4.096225, 0, 0, 0)
+
+[node name="@CollisionShape3D@41494" type="CollisionShape3D" parent="Asteroids/Object43" unique_id=1000533232]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1752963, 10.314393, -2.1724253)
+shape = SubResource("SphereShape3D_n6h8l")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object43" unique_id=1712834650 instance=ExtResource("6_mgxlr")]
+
+[node name="Object44" type="StaticBody3D" parent="Asteroids" unique_id=771362721]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 376.36108, -29.383009, 57.72655)
+
+[node name="Rock_12" parent="Asteroids/Object44" unique_id=1852833581 instance=ExtResource("11_5u6pu")]
+transform = Transform3D(-6.9706745, -8.747117, 2.0140724, 7.9329104, -7.196667, -3.7994418, 4.199699, -0.92453957, 10.519819, 0, 0, 0)
+
+[node name="@CollisionShape3D@41495" type="CollisionShape3D" parent="Asteroids/Object44" unique_id=452851309]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.092257, -11.760503, -4.22161)
+shape = SubResource("SphereShape3D_13227")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object44" unique_id=262736257 instance=ExtResource("6_mgxlr")]
+
+[node name="Object45" type="StaticBody3D" parent="Asteroids" unique_id=491605444]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -157.85544, -88.23187, -45.33004)
+
+[node name="Rock_Large_22" parent="Asteroids/Object45" unique_id=1172465240 instance=ExtResource("15_sf8q5")]
+transform = Transform3D(2.359765, -6.310193, -4.047768, -6.1326385, 0.8160075, -4.847301, 4.312042, 4.6137896, -4.6787496, 0, 0, 0)
+
+[node name="@CollisionShape3D@41496" type="CollisionShape3D" parent="Asteroids/Object45" unique_id=1776847367]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.16359, 5.8822556, 14.974159)
+shape = SubResource("SphereShape3D_iqhml")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object45" unique_id=754103692 instance=ExtResource("6_mgxlr")]
+
+[node name="Object46" type="StaticBody3D" parent="Asteroids" unique_id=408717536]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 292.70105, -50.413532, -228.55298)
+
+[node name="Rock_22" parent="Asteroids/Object46" unique_id=1433964841 instance=ExtResource("10_12p87")]
+transform = Transform3D(-8.223875, 1.5591872, 7.3949184, -7.4317036, -3.654185, -7.4943132, 1.3732004, -10.438577, 3.7280629, 0, 0, 0)
+
+[node name="@CollisionShape3D@41497" type="CollisionShape3D" parent="Asteroids/Object46" unique_id=1788962935]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2329817, -0.74256206, -9.499186)
+shape = SubResource("SphereShape3D_c8c0s")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object46" unique_id=1564466892 instance=ExtResource("6_mgxlr")]
+
+[node name="Object47" type="StaticBody3D" parent="Asteroids" unique_id=620901127]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 225.38315, -89.44898, 257.50803)
+
+[node name="Rock_12" parent="Asteroids/Object47" unique_id=30656458 instance=ExtResource("11_5u6pu")]
+transform = Transform3D(-12.040981, 2.1573608, 1.5828668, -2.1013799, -3.1071057, -11.750532, -1.6564649, -11.740383, 3.4006524, 0, 0, 0)
+
+[node name="@CollisionShape3D@41498" type="CollisionShape3D" parent="Asteroids/Object47" unique_id=640237575]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.971165, -1.9080029, -17.016384)
+shape = SubResource("SphereShape3D_vju2d")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object47" unique_id=122178081 instance=ExtResource("6_mgxlr")]
+
+[node name="Object48" type="StaticBody3D" parent="Asteroids" unique_id=1523034837]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 375.5824, -141.22829, -101.975494)
+
+[node name="Rock_Large_32" parent="Asteroids/Object48" unique_id=918535230 instance=ExtResource("16_mxkle")]
+transform = Transform3D(-3.498693, 4.945155, -9.861126, -5.5005918, -9.749435, -2.9375536, -9.562419, 3.7988381, 5.2977533, 0, 0, 0)
+
+[node name="@CollisionShape3D@41499" type="CollisionShape3D" parent="Asteroids/Object48" unique_id=2142528372]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.499435, -31.689539, 12.011572)
+shape = SubResource("SphereShape3D_spqts")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object48" unique_id=814085732 instance=ExtResource("6_mgxlr")]
+
+[node name="Object49" type="StaticBody3D" parent="Asteroids" unique_id=1103968416]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -232.74658, -77.6529, 233.1257)
+
+[node name="Rock_Large_32" parent="Asteroids/Object49" unique_id=1839301925 instance=ExtResource("16_mxkle")]
+transform = Transform3D(-2.6119556, 8.30371, -2.4620328, 3.2855914, -1.4293572, -8.306464, -8.013619, -3.292546, -2.603184, 0, 0, 0)
+
+[node name="@CollisionShape3D@41500" type="CollisionShape3D" parent="Asteroids/Object49" unique_id=997399494]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.898376, -1.876883, -9.312327)
+shape = SubResource("SphereShape3D_0kynv")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object49" unique_id=1553317141 instance=ExtResource("6_mgxlr")]
+
+[node name="Object50" type="StaticBody3D" parent="Asteroids" unique_id=134383869]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.072254, -87.94122, 55.640415)
+
+[node name="Rock_Large_12" parent="Asteroids/Object50" unique_id=1747359328 instance=ExtResource("14_bg6d0")]
+transform = Transform3D(-4.0151625, 4.656723, 9.583705, -2.6671329, 9.476276, -5.7219386, -10.315951, -4.2625237, -2.2507823, 0, 0, 0)
+
+[node name="@CollisionShape3D@41501" type="CollisionShape3D" parent="Asteroids/Object50" unique_id=1537848081]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.80154, 14.681977, -4.7155795)
+shape = SubResource("SphereShape3D_m50o0")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object50" unique_id=21856204 instance=ExtResource("6_mgxlr")]
+
+[node name="Object51" type="StaticBody3D" parent="Asteroids" unique_id=1157034488]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.741867, 109.62544, -98.92584)
+
+[node name="Rock_Large_12" parent="Asteroids/Object51" unique_id=213509677 instance=ExtResource("14_bg6d0")]
+transform = Transform3D(7.6406784, 2.346821, -10.596425, 7.563926, 8.141914, 7.257272, 7.7832403, -10.216331, 3.3495562, 0, 0, 0)
+
+[node name="@CollisionShape3D@41502" type="CollisionShape3D" parent="Asteroids/Object51" unique_id=773631878]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.818673, 8.110327, -14.883138)
+shape = SubResource("SphereShape3D_3rghs")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object51" unique_id=2021203119 instance=ExtResource("6_mgxlr")]
+
+[node name="Object52" type="StaticBody3D" parent="Asteroids" unique_id=1873392158]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 115.50574, 6.666094, 342.7714)
+
+[node name="Rock_Large_12" parent="Asteroids/Object52" unique_id=2126255261 instance=ExtResource("14_bg6d0")]
+transform = Transform3D(6.3758144, -5.454464, 1.0468404, 3.51421, 5.1960373, 5.67006, -4.3008575, -3.840323, 6.1848683, 0, 0, 0)
+
+[node name="@CollisionShape3D@41503" type="CollisionShape3D" parent="Asteroids/Object52" unique_id=381183803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.7100325, 4.820861, -7.264761)
+shape = SubResource("SphereShape3D_oiarl")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object52" unique_id=1824793872 instance=ExtResource("6_mgxlr")]
+
+[node name="Object53" type="StaticBody3D" parent="Asteroids" unique_id=1595240753]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 319.0224, -143.78734, 103.66471)
+
+[node name="Rock_Large_32" parent="Asteroids/Object53" unique_id=1715774869 instance=ExtResource("16_mxkle")]
+transform = Transform3D(-3.275164, 3.9737175, 5.0821924, 6.445731, 1.7791216, 2.7628036, 0.26769185, 5.7784166, -4.3455772, 0, 0, 0)
+
+[node name="@CollisionShape3D@41504" type="CollisionShape3D" parent="Asteroids/Object53" unique_id=1093725605]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.962145, 4.223051, 21.646807)
+shape = SubResource("SphereShape3D_d43nb")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object53" unique_id=2086005345 instance=ExtResource("6_mgxlr")]
+
+[node name="Object54" type="StaticBody3D" parent="Asteroids" unique_id=1255859535]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -230.27916, -32.068832, 373.19913)
+
+[node name="Rock_22" parent="Asteroids/Object54" unique_id=242050719 instance=ExtResource("10_12p87")]
+transform = Transform3D(-10.277744, 4.328214, 3.4019375, 5.444897, 6.929054, 7.6341314, 0.8122243, 8.318259, -8.129299, 0, 0, 0)
+
+[node name="@CollisionShape3D@41505" type="CollisionShape3D" parent="Asteroids/Object54" unique_id=2126889147]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.224536, 4.446255, 6.4310513)
+shape = SubResource("SphereShape3D_2cj4b")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object54" unique_id=1962552789 instance=ExtResource("6_mgxlr")]
+
+[node name="Object55" type="StaticBody3D" parent="Asteroids" unique_id=947138604]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -374.98862, -92.53909, 324.71265)
+
+[node name="Rock_Large_32" parent="Asteroids/Object55" unique_id=462794803 instance=ExtResource("16_mxkle")]
+transform = Transform3D(0.14459364, -4.1264954, -3.0839074, -3.4366682, 2.221013, -3.133012, 3.837676, 2.14441, -2.6894426, 0, 0, 0)
+
+[node name="@CollisionShape3D@41506" type="CollisionShape3D" parent="Asteroids/Object55" unique_id=1108440616]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.944141, 9.340719, 8.037617)
+shape = SubResource("SphereShape3D_h0j38")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object55" unique_id=1080960872 instance=ExtResource("6_mgxlr")]
+
+[node name="Object56" type="StaticBody3D" parent="Asteroids" unique_id=1176595578]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -104.10976, 55.8572, 36.778416)
+
+[node name="Rock_Large_32" parent="Asteroids/Object56" unique_id=1780103604 instance=ExtResource("16_mxkle")]
+transform = Transform3D(5.9375577, -0.123820014, -0.15842938, -0.19599392, -2.518207, -5.3772893, 0.044918314, 5.3794355, -2.5208492, 0, 0, 0)
+
+[node name="@CollisionShape3D@41507" type="CollisionShape3D" parent="Asteroids/Object56" unique_id=1136482913]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0597206, -6.4229956, 19.546879)
+shape = SubResource("SphereShape3D_qfy5c")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object56" unique_id=1927994747 instance=ExtResource("6_mgxlr")]
+
+[node name="Object57" type="StaticBody3D" parent="Asteroids" unique_id=600717608]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 349.40942, 148.55205, 285.26767)
+
+[node name="Rock_Large_12" parent="Asteroids/Object57" unique_id=1737081756 instance=ExtResource("14_bg6d0")]
+transform = Transform3D(-4.8776355, 0.7627184, 1.6683266, 1.4895253, 4.412979, 2.3373733, -1.0706854, 2.6646311, -4.348535, 0, 0, 0)
+
+[node name="@CollisionShape3D@41508" type="CollisionShape3D" parent="Asteroids/Object57" unique_id=1059643676]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.48079473, 5.004342, 5.1163044)
+shape = SubResource("SphereShape3D_h832n")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object57" unique_id=719274233 instance=ExtResource("6_mgxlr")]
+
+[node name="Object58" type="StaticBody3D" parent="Asteroids" unique_id=1904915835]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 286.69846, 95.61197, -150.41058)
+
+[node name="Rock_12" parent="Asteroids/Object58" unique_id=1042195849 instance=ExtResource("11_5u6pu")]
+transform = Transform3D(3.4561462, 4.720918, -0.13827609, 0.17021646, 0.04672657, 5.8497844, 4.7198744, -3.4585958, -0.10971207, 0, 0, 0)
+
+[node name="@CollisionShape3D@41509" type="CollisionShape3D" parent="Asteroids/Object58" unique_id=1293767414]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.904368, -0.9767684, -6.1819296)
+shape = SubResource("SphereShape3D_nsqid")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object58" unique_id=1695132822 instance=ExtResource("6_mgxlr")]
+
+[node name="Object59" type="StaticBody3D" parent="Asteroids" unique_id=155610237]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 158.28122, -112.80733, -143.83011)
+
+[node name="Rock_Large_22" parent="Asteroids/Object59" unique_id=59354698 instance=ExtResource("15_sf8q5")]
+transform = Transform3D(-5.2298408, 2.1373997, 11.100953, 1.0225476, -12.091722, 2.8099027, 11.258511, 2.0910954, 4.901444, 0, 0, 0)
+
+[node name="@CollisionShape3D@41510" type="CollisionShape3D" parent="Asteroids/Object59" unique_id=1217062613]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.401322, -46.997982, 2.6126635)
+shape = SubResource("SphereShape3D_gy8b2")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object59" unique_id=355118668 instance=ExtResource("6_mgxlr")]
+
+[node name="Object60" type="StaticBody3D" parent="Asteroids" unique_id=1577391918]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6841397, -132.99597, 277.096)
+
+[node name="Rock_Large_12" parent="Asteroids/Object60" unique_id=1600204695 instance=ExtResource("14_bg6d0")]
+transform = Transform3D(-11.606817, 4.4041057, 1.6740812, 1.5909814, -0.52585727, 12.41407, 4.434802, 11.715128, -0.072111905, 0, 0, 0)
+
+[node name="@CollisionShape3D@41511" type="CollisionShape3D" parent="Asteroids/Object60" unique_id=264552468]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.40863, -5.177066, 15.532014)
+shape = SubResource("SphereShape3D_xf2fq")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object60" unique_id=430613529 instance=ExtResource("6_mgxlr")]
+
+[node name="Object61" type="StaticBody3D" parent="Asteroids" unique_id=873044907]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -244.85785, 112.06146, -309.65732)
+
+[node name="Rock_32" parent="Asteroids/Object61" unique_id=219327168 instance=ExtResource("12_4m31t")]
+transform = Transform3D(-4.205018, -4.073514, 4.1988497, 5.5293856, -4.456143, 1.2143809, 1.9104334, 3.9313235, 5.727213, 0, 0, 0)
+
+[node name="@CollisionShape3D@41512" type="CollisionShape3D" parent="Asteroids/Object61" unique_id=241687037]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.458638, -8.173795, 5.5230894)
+shape = SubResource("SphereShape3D_afwur")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object61" unique_id=1167413834 instance=ExtResource("6_mgxlr")]
+
+[node name="Object62" type="StaticBody3D" parent="Asteroids" unique_id=1041574199]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.412103, 3.450054, -90.148056)
+
+[node name="Rock_32" parent="Asteroids/Object62" unique_id=2048651963 instance=ExtResource("12_4m31t")]
+transform = Transform3D(-0.5962111, 6.3669176, 0.058339477, -2.08143, -0.13951753, -6.045221, -6.0173664, -0.58258563, 2.0852847, 0, 0, 0)
+
+[node name="@CollisionShape3D@41513" type="CollisionShape3D" parent="Asteroids/Object62" unique_id=2001047136]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.991602, 0.39418256, 0.40443477)
+shape = SubResource("SphereShape3D_c6ee0")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object62" unique_id=234085172 instance=ExtResource("6_mgxlr")]
+
+[node name="Object63" type="StaticBody3D" parent="Asteroids" unique_id=354425086]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -332.89203, 134.1817, 136.0484)
+
+[node name="Rock_Large_22" parent="Asteroids/Object63" unique_id=530195136 instance=ExtResource("15_sf8q5")]
+transform = Transform3D(3.0456815, 5.204341, 7.6098, 7.104724, 3.7822938, -5.430244, -5.875127, 7.271828, -2.6217911, 0, 0, 0)
+
+[node name="@CollisionShape3D@41514" type="CollisionShape3D" parent="Asteroids/Object63" unique_id=263464149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.3988, 10.165057, 30.984419)
+shape = SubResource("SphereShape3D_3kegv")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object63" unique_id=1866845160 instance=ExtResource("6_mgxlr")]
+
+[node name="Object64" type="StaticBody3D" parent="Asteroids" unique_id=1238285149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 366.51672, 145.14752, -72.578316)
+
+[node name="Rock_Large_22" parent="Asteroids/Object64" unique_id=331451151 instance=ExtResource("15_sf8q5")]
+transform = Transform3D(-1.9771249, 5.1550994, -5.1162877, 1.1294453, -5.019737, -5.4942765, -7.1746645, -2.2108066, 0.54498106, 0, 0, 0)
+
+[node name="@CollisionShape3D@41515" type="CollisionShape3D" parent="Asteroids/Object64" unique_id=635377876]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.40122, -20.680525, -4.627318)
+shape = SubResource("SphereShape3D_imsna")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object64" unique_id=772819735 instance=ExtResource("6_mgxlr")]
+
+[node name="Object65" type="StaticBody3D" parent="Asteroids" unique_id=497349642]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 96.87336, 127.12049, -71.67169)
+
+[node name="Rock_Large_12" parent="Asteroids/Object65" unique_id=1248302347 instance=ExtResource("14_bg6d0")]
+transform = Transform3D(-4.7312727, -6.835297, 2.723505, 1.2946144, -3.9607837, -7.691546, 7.243117, -3.756942, 3.1537843, 0, 0, 0)
+
+[node name="@CollisionShape3D@41516" type="CollisionShape3D" parent="Asteroids/Object65" unique_id=930000499]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.995813, -2.5191448, -6.2226524)
+shape = SubResource("SphereShape3D_h0do2")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object65" unique_id=1868790963 instance=ExtResource("6_mgxlr")]
+
+[node name="Object66" type="StaticBody3D" parent="Asteroids" unique_id=2092228059]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.138681, -144.3477, 168.98187)
+
+[node name="Rock_Large_22" parent="Asteroids/Object66" unique_id=1488080276 instance=ExtResource("15_sf8q5")]
+transform = Transform3D(-5.414424, 6.0077376, -0.38926455, -0.99547786, -1.409743, -7.9108834, -5.9374623, -5.2421503, 1.6813161, 0, 0, 0)
+
+[node name="@CollisionShape3D@41517" type="CollisionShape3D" parent="Asteroids/Object66" unique_id=2104361916]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.11084, -5.8571672, -16.88614)
+shape = SubResource("SphereShape3D_108hs")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object66" unique_id=17593034 instance=ExtResource("6_mgxlr")]
+
+[node name="Object67" type="StaticBody3D" parent="Asteroids" unique_id=1154270422]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -144.60423, -108.068474, 314.46545)
+
+[node name="Rock_Large_32" parent="Asteroids/Object67" unique_id=1225506598 instance=ExtResource("16_mxkle")]
+transform = Transform3D(-3.6527336, -4.2965894, -6.122996, -2.9388697, 7.0904427, -3.2222483, 6.878576, 0.74776983, -4.6282024, 0, 0, 0)
+
+[node name="@CollisionShape3D@41518" type="CollisionShape3D" parent="Asteroids/Object67" unique_id=1072635105]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.827981, 26.075573, 3.6737638)
+shape = SubResource("SphereShape3D_1b7db")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object67" unique_id=2086082952 instance=ExtResource("6_mgxlr")]
+
+[node name="Object68" type="StaticBody3D" parent="Asteroids" unique_id=1954289832]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 365.71057, -114.78612, -92.150955)
+
+[node name="Rock_Large_12" parent="Asteroids/Object68" unique_id=1131107321 instance=ExtResource("14_bg6d0")]
+transform = Transform3D(-0.3018394, -11.945996, -5.884579, -1.9787813, -5.7805104, 11.836228, -13.168884, 1.1424, -1.6436558, 0, 0, 0)
+
+[node name="@CollisionShape3D@41519" type="CollisionShape3D" parent="Asteroids/Object68" unique_id=1090078519]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.756453, -11.903192, 2.2869747)
+shape = SubResource("SphereShape3D_v17qy")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object68" unique_id=1377281117 instance=ExtResource("6_mgxlr")]
+
+[node name="Object69" type="StaticBody3D" parent="Asteroids" unique_id=767495954]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 369.29337, 39.545452, 186.62582)
+
+[node name="Rock_32" parent="Asteroids/Object69" unique_id=1050602642 instance=ExtResource("12_4m31t")]
+transform = Transform3D(-1.2189021, -12.342615, -0.6098281, 2.500798, 0.35374218, -12.158069, 12.101985, -1.3162369, 2.4509661, 0, 0, 0)
+
+[node name="@CollisionShape3D@41520" type="CollisionShape3D" parent="Asteroids/Object69" unique_id=437049695]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.822784, 0.26888546, -4.8211775)
+shape = SubResource("SphereShape3D_hjtlw")
+
+[node name="VoxelizationTarget" parent="Asteroids/Object69" unique_id=1905788211 instance=ExtResource("6_mgxlr")]
+
+[node name="Planets" type="Node3D" parent="." unique_id=1074499712]
+script = ExtResource("9_vx7jj")
+models = Array[PackedScene]([ExtResource("19_ppggm"), ExtResource("20_sltxi"), ExtResource("21_pecrf"), ExtResource("22_om7k3"), ExtResource("23_b4l4m"), ExtResource("24_03ye0"), ExtResource("25_t7tr0"), ExtResource("26_hdeb1"), ExtResource("27_tya3b"), ExtResource("28_x834s"), ExtResource("29_hl06y")])
+count = 9
+area_size = Vector3(5000, 1500, 5000)
+min_scale = 150.0
+max_scale = 260.0
+solid = false
+keep_clear_positions = PackedVector3Array(0, 0, 0)
+keep_clear_radius = 2000.0
+
+[node name="Object0" type="Node3D" parent="Planets" unique_id=1955283652]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1210.1084, 35.805614, -2262.732)
+
+[node name="Planet_52" parent="Planets/Object0" unique_id=1447733804 instance=ExtResource("23_b4l4m")]
+transform = Transform3D(122.118645, -52.966248, -155.9993, 162.59889, 7.50231, 124.737656, -26.510464, -197.97086, 46.464, 0, 0, 0)
+
+[node name="Object1" type="Node3D" parent="Planets" unique_id=1162218047]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1065.3932, 748.07513, 2493.1804)
+
+[node name="Planet_82" parent="Planets/Object1" unique_id=2062078274 instance=ExtResource("26_hdeb1")]
+transform = Transform3D(228.85661, -11.273953, -30.481451, 32.49268, 74.915016, 216.2488, -0.6682152, -218.38548, 75.75563, 0, 0, 0)
+
+[node name="Object2" type="Node3D" parent="Planets" unique_id=1778005203]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1581.0192, 272.7212, -1794.9966)
+
+[node name="Planet_32" parent="Planets/Object2" unique_id=1667333726 instance=ExtResource("21_pecrf")]
+transform = Transform3D(-212.89137, 4.5091896, -48.361053, 48.562107, 15.643957, -212.3178, -0.9196794, -217.75397, -16.254858, 0, 0, 0)
+
+[node name="Object3" type="Node3D" parent="Planets" unique_id=1149897602]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2137.3455, -506.1318, 511.9911)
+
+[node name="Planet_52" parent="Planets/Object3" unique_id=214269980 instance=ExtResource("23_b4l4m")]
+transform = Transform3D(92.015366, -2.1332176, 151.94034, 141.03789, 67.310814, -84.46779, -56.557297, 164.38354, 36.559128, 0, 0, 0)
+
+[node name="Object4" type="Node3D" parent="Planets" unique_id=1935292828]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2137.6992, 426.05682, 766.36224)
+
+[node name="Planet_12" parent="Planets/Object4" unique_id=2138342072 instance=ExtResource("19_ppggm")]
+transform = Transform3D(-148.16318, -176.57336, -40.808258, 55.800888, 5.7011313, -227.26538, 172.42313, -153.57452, 38.482822, 0, 0, 0)
+
+[node name="Object5" type="Node3D" parent="Planets" unique_id=1551450823]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2301.0776, -177.8243, -73.57955)
+
+[node name="Planet_52" parent="Planets/Object5" unique_id=738997279 instance=ExtResource("23_b4l4m")]
+transform = Transform3D(-140.54636, -129.412, 7.552384, -4.5556164, -6.201723, -191.04599, 129.55211, -140.61243, 1.4752972, 0, 0, 0)
+
+[node name="Object6" type="Node3D" parent="Planets" unique_id=97800731]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2137.4417, 608.50507, -672.4326)
+
+[node name="Planet_72" parent="Planets/Object6" unique_id=1099508380 instance=ExtResource("25_t7tr0")]
+transform = Transform3D(-108.54391, -31.719875, 107.40647, -17.536938, -142.91606, -59.929417, 110.610825, -53.78596, 95.89786, 0, 0, 0)
+
+[node name="Object7" type="Node3D" parent="Planets" unique_id=544239303]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1031.1034, 26.587666, 2323.5203)
+
+[node name="Planet_52" parent="Planets/Object7" unique_id=1049536577 instance=ExtResource("23_b4l4m")]
+transform = Transform3D(-198.74998, -31.94969, -4.417259, 16.390276, -123.79667, 157.94807, -27.778654, 155.54887, 124.79882, 0, 0, 0)
+
+[node name="Object8" type="Node3D" parent="Planets" unique_id=276313779]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1505.6765, 505.77173, -1359.3083)
+
+[node name="Planet_62" parent="Planets/Object8" unique_id=360110625 instance=ExtResource("24_03ye0")]
+transform = Transform3D(-142.85963, 37.958233, 134.48483, 91.14228, 171.097, 48.526016, -105.92489, 96.025314, -139.62424, 0, 0, 0)
+
+[node name="PlayerSpawn" type="Marker3D" parent="." unique_id=364711091]
+
+[node name="EnemySpawns" type="Node3D" parent="." unique_id=1217861438]
+
+[node name="EnemySpawnPoint" type="Marker3D" parent="EnemySpawns" unique_id=804729405]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 350, 0, -420)
+script = ExtResource("27_4m31t")
+enemy_scene = ExtResource("28_2lw70")
+metadata/_custom_type_script = "uid://fk12sc0mhquc"
+
+[node name="EnemySpawnPoint2" type="Marker3D" parent="EnemySpawns" unique_id=95472063]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -350, 40, -380)
+script = ExtResource("27_4m31t")
+enemy_scene = ExtResource("28_2lw70")
+metadata/_custom_type_script = "uid://fk12sc0mhquc"
+
+[node name="EnemySpawnPoint3" type="Marker3D" parent="EnemySpawns" unique_id=129085715]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 80, -560)
+script = ExtResource("27_4m31t")
+enemy_scene = ExtResource("29_bg6d0")
+metadata/_custom_type_script = "uid://fk12sc0mhquc"
+
+[node name="EnemySpawnPoint4" type="Marker3D" parent="EnemySpawns" unique_id=561076278]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 200, -80, -250)
+script = ExtResource("27_4m31t")
+enemy_scene = ExtResource("28_2lw70")
+metadata/_custom_type_script = "uid://fk12sc0mhquc"
+
+[node name="EnemySpawnPoint5" type="Marker3D" parent="EnemySpawns" unique_id=243457859]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -250, -50, -260)
+script = ExtResource("27_4m31t")
+enemy_scene = ExtResource("28_2lw70")
+metadata/_custom_type_script = "uid://fk12sc0mhquc"
+
+[node name="EnemySpawnPoint6" type="Marker3D" parent="EnemySpawns" unique_id=721908194]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150, 100, -600)
+script = ExtResource("27_4m31t")
+enemy_scene = ExtResource("29_bg6d0")
+metadata/_custom_type_script = "uid://fk12sc0mhquc"
+
+[node name="ExitGate" parent="." unique_id=1098108654 instance=ExtResource("30_sf8q5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -100, 20, -640)
+
+[node name="LevelController" type="Node" parent="." unique_id=1164411622]
+script = ExtResource("31_mxkle")
+required_kills = 6
+player_scene = ExtResource("2_0d6x4")
+fallback_ship_stats = ExtResource("3_6an4q")
+
+[node name="StarField" type="MultiMeshInstance3D" parent="." unique_id=1664095725]
+script = ExtResource("33_4m31t")

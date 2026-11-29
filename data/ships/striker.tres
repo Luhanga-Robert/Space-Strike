@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ShipStats" format=3 uid="uid://bufghu5ks5xa4"]
+
+[ext_resource type="PackedScene" uid="uid://s7uwu0mx7xpe" path="res://assets/ships/Striker.gltf" id="1_afums"]
+[ext_resource type="Script" uid="uid://ndfvt5kra52p" path="res://scripts/player/ship_stats.gd" id="1_kwkyw"]
+
+[resource]
+script = ExtResource("1_kwkyw")
+ship_name = "Striker"
+model_scene = ExtResource("1_afums")
+max_speed = 70.0
+acceleration = 35.0
+yaw_speed_degrees = 90.0
+pitch_speed_degrees = 75.0
+max_health = 120
+metadata/_custom_type_script = "uid://ndfvt5kra52p"

@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://dhbf23tjg2yev"]
+
+[ext_resource type="Script" uid="uid://cgt1yaie18kyt" path="res://scripts/enemies/enemy_ship.gd" id="1_0wb5s"]
+[ext_resource type="Resource" uid="uid://ch4dtxj1ytqiw" path="res://data/enemies/interceptor.tres" id="2_26yc4"]
+[ext_resource type="Script" uid="uid://ce1cafsxtccrv" path="res://scripts/weapons/health_component.gd" id="3_o20jb"]
+[ext_resource type="Script" uid="uid://c0n2rq06l3560" path="res://scripts/enemies/enemy_state_machine.gd" id="4_vpu47"]
+[ext_resource type="Script" uid="uid://dgter7vanjpc2" path="res://scripts/enemies/enemy_wander_state.gd" id="5_j1gvb"]
+[ext_resource type="Script" uid="uid://wngs3rdx5nhm" path="res://scripts/enemies/enemy_chase_state.gd" id="6_q4t48"]
+[ext_resource type="Script" uid="uid://b24yjoq8ak0w3" path="res://scripts/enemies/enemy_attack_state.gd" id="7_ltsws"]
+[ext_resource type="AudioStream" uid="uid://dk2korw7qkhxe" path="res://assets/audio/sfx_laser_enemy.ogg" id="8_j1gvb"]
+[ext_resource type="Script" uid="uid://cn4o1bdmdfasa" path="res://scripts/weapons/laser_weapon.gd" id="8_q4t48"]
+[ext_resource type="PackedScene" uid="uid://cvfdpyyw5opwf" path="res://scenes/projectiles/laser_bolt.tscn" id="9_ltsws"]
+[ext_resource type="Script" uid="uid://cfkwpjcf68fv3" path="res://scripts/effects/engine_trail.gd" id="11_robpc"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_pvmpr"]
+radius = 5.0
+
+[node name="EnemyShip" type="CharacterBody3D" unique_id=1384583113]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_0wb5s")
+stats = ExtResource("2_26yc4")
+steering_accel_multiplier = 3.0
+replan_interval = 2.0
+
+[node name="ModelPivot" type="Node3D" parent="." unique_id=513975637]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1752064372]
+shape = SubResource("SphereShape3D_pvmpr")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=2027621106]
+script = ExtResource("3_o20jb")
+
+[node name="StateMachine" type="Node" parent="." unique_id=1796857397 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("4_vpu47")
+initial_state = NodePath("Wander")
+
+[node name="Wander" type="Node" parent="StateMachine" unique_id=39091506]
+script = ExtResource("5_j1gvb")
+
+[node name="Chase" type="Node" parent="StateMachine" unique_id=936788830]
+script = ExtResource("6_q4t48")
+
+[node name="Attack" type="Node" parent="StateMachine" unique_id=1001220745]
+script = ExtResource("7_ltsws")
+
+[node name="LaserWeapon" type="Node3D" parent="." unique_id=26012736]
+script = ExtResource("8_q4t48")
+laser_scene = ExtResource("9_ltsws")
+damage = 5
+shots_per_second = 1.2
+laser_color = Color(1, 0.2, 0.13333334, 1)
+fire_sound = ExtResource("8_j1gvb")
+projectile_layer = 16
+projectile_mask = 3
+
+[node name="Muzzle" type="Marker3D" parent="LaserWeapon" unique_id=1902398274]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6)
+
+[node name="EngineTrail" type="Node3D" parent="." unique_id=282924589]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.5)
+script = ExtResource("11_robpc")
+color = Color(1, 0.46666667, 0.2, 1)
+size = 2.0

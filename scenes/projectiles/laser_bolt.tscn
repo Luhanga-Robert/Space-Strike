@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cvfdpyyw5opwf"]
+
+[ext_resource type="Script" uid="uid://bck01usq3u312" path="res://scripts/weapons/laser_bolt.gd" id="1_1tqlq"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_pvmpr"]
+radius = 2.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pvmpr"]
+top_radius = 0.3
+bottom_radius = 0.3
+height = 6.0
+
+[node name="LaserBolt" type="Area3D" unique_id=231296418]
+script = ExtResource("1_1tqlq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2103530374]
+shape = SubResource("SphereShape3D_pvmpr")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1559726655]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("CylinderMesh_pvmpr")

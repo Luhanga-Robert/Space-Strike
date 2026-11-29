@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ShipStats" format=3 uid="uid://ciod51kf42fvy"]
+
+[ext_resource type="Script" uid="uid://ndfvt5kra52p" path="res://scripts/player/ship_stats.gd" id="1_0fn0b"]
+[ext_resource type="PackedScene" uid="uid://dexpvqepjojdj" path="res://assets/ships/Spitfire.gltf" id="1_6bfqw"]
+
+[resource]
+script = ExtResource("1_0fn0b")
+ship_name = "Spitfire"
+model_scene = ExtResource("1_6bfqw")
+max_speed = 42.0
+acceleration = 14.0
+yaw_speed_degrees = 55.0
+pitch_speed_degrees = 45.0
+max_health = 200
+metadata/_custom_type_script = "uid://ndfvt5kra52p"

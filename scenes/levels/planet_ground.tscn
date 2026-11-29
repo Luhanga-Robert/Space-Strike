@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://b42anouimvgc5"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o3y73"]
+albedo_color = Color(0.54901963, 0.41568628, 0.27058825, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_pvmpr"]
+lightmap_size_hint = Vector2i(40002, 40002)
+material = SubResource("StandardMaterial3D_o3y73")
+size = Vector2(8000, 8000)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pvmpr"]
+size = Vector3(3000, 10, 3000)
+
+[node name="Ground" type="StaticBody3D" unique_id=1419186483]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1254173948]
+mesh = SubResource("PlaneMesh_pvmpr")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=447976971]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 0)
+shape = SubResource("BoxShape3D_pvmpr")

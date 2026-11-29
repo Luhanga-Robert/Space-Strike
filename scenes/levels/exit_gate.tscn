@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://blutke1pbh5n8"]
+
+[ext_resource type="Script" uid="uid://5cdvuy2gixwt" path="res://scripts/levels/exit_gate.gd" id="1_8ls2t"]
+
+[node name="ExitGate" type="Area3D" unique_id=1098108654]
+script = ExtResource("1_8ls2t")

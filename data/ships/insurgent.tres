@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ShipStats" format=3 uid="uid://bqt8ia7b5s71e"]
+
+[ext_resource type="Script" uid="uid://ndfvt5kra52p" path="res://scripts/player/ship_stats.gd" id="1_4e1q6"]
+[ext_resource type="PackedScene" uid="uid://rv7p0ks83ts3" path="res://assets/ships/Insurgent.gltf" id="1_8y8k1"]
+
+[resource]
+script = ExtResource("1_4e1q6")
+ship_name = "Insurgent"
+model_scene = ExtResource("1_8y8k1")
+max_speed = 55.0
+acceleration = 22.0
+max_health = 150
+metadata/_custom_type_script = "uid://ndfvt5kra52p"

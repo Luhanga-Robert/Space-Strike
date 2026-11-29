@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ShipStats" format=3 uid="uid://dajxsp1crfxxo"]
+
+[ext_resource type="PackedScene" uid="uid://b01afmmqg3rxw" path="res://assets/ships/Executioner.gltf" id="1_7cyp0"]
+[ext_resource type="Script" uid="uid://ndfvt5kra52p" path="res://scripts/player/ship_stats.gd" id="1_qmuok"]
+
+[resource]
+script = ExtResource("1_qmuok")
+ship_name = "Gunship"
+model_scene = ExtResource("1_7cyp0")
+max_speed = 32.0
+acceleration = 14.0
+max_health = 120
+metadata/_custom_type_script = "uid://ndfvt5kra52p"

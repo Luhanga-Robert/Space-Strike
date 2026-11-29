@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cpq3ayo2t4eme"]
+
+[ext_resource type="PackedScene" uid="uid://dhbf23tjg2yev" path="res://scenes/enemies/enemy_ship.tscn" id="1_6gg4i"]
+[ext_resource type="Resource" uid="uid://dajxsp1crfxxo" path="res://data/enemies/gunship.tres" id="2_mkb1a"]
+
+[node name="EnemyShip" unique_id=1384583113 instance=ExtResource("1_6gg4i")]
+stats = ExtResource("2_mkb1a")
+steering_accel_multiplier = 3.0
+min_speed = 6.0
+detection_range = 450.0
+attack_range = 220.0
+attack_standoff = 140.0
+
+[node name="CollisionShape3D" parent="." index="1" unique_id=1752064372]
+transform = Transform3D(1.7, 0, 0, 0, 1.7, 0, 0, 0, 1.7, 0, 0, 0)
+
+[node name="LaserWeapon" parent="." index="4" unique_id=26012736]
+damage = 10
+shots_per_second = 0.7
+laser_color = Color(1, 0.53333336, 0, 1)
+
+[node name="Muzzle" parent="LaserWeapon" index="0" unique_id=1902398274]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0, -5)
+
+[node name="Muzzle2" type="Marker3D" parent="LaserWeapon" index="1" unique_id=1298333873]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, -5)
+
+[node name="EngineTrail" parent="." index="5" unique_id=282924589]
+size = 3.2
